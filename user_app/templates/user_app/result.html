@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Prediction Result</h2>
+
+  {% if predicted %}
+    <p><strong>Predicted Cluster:</strong> {{ cluster }}</p>
+    <p><strong>Predicted Value:</strong> {{ value }}</p>
+    <a href="{% url 'predict_persona' %}" class="btn btn-secondary">Try Again</a>
+  {% else %}
+    <p>No prediction yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

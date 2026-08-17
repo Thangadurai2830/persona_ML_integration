@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Cluster Result{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">View Cluster Persona</h2>
+
+    <div class="card p-4 shadow">
+        <form method="POST" action="{% url 'view_cluster' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="cluster" class="form-label">Cluster Number</label>
+                <input type="number" class="form-control" name="cluster" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">View Persona</button>
+        </form>
+    </div>
+
+    {% if persona %}
+    <div class="card mt-4 p-4 shadow">
+        <h5>Cluster {{ cluster }} Persona:</h5>
+        <p>{{ persona }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

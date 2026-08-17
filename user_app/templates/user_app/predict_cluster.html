@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Predict Cluster{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Predict User Cluster</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not None %}
+    <div class="alert alert-success mt-3">
+        Predicted Cluster: <strong>{{ prediction }}</strong>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction Result | Secure Persona Prediction{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="mb-4">Predicted Persona Cluster</h2>
+
+    <div class="card shadow p-4">
+        <h4>Cluster Number: <span class="text-primary">{{ cluster }}</span></h4>
+        <p class="mt-3">
+            Based on the details you provided, you belong to Cluster <strong>{{ cluster }}</strong>.
+        </p>
+
+        <p>
+            You can now <a href="{% url 'show_persona' %}">view the persona</a> associated with this cluster.
+        </p>
+    </div>
+</div>
+{% endblock %}

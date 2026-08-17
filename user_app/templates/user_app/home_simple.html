@@ -1,0 +1,218 @@
+{% extends 'user_app/base.html' %} {% load static %} {% block title %}🔮
+PersonaPredict AI - Customer Persona Prediction{% endblock %} {% block content
+%}
+<div class="container-fluid px-0">
+  <div class="hero-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+          <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold gradient-text">
+              <i class="fas fa-brain me-3"></i>
+              PersonaPredict AI
+            </h1>
+            <p class="lead text-muted">
+              AI-Powered Customer Persona Prediction
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header bg-primary text-white">
+              <h3 class="mb-0">
+                <i class="fas fa-chart-line me-2"></i>
+                Try AI Prediction Demo
+              </h3>
+            </div>
+            <div class="card-body p-4">
+              {% if error_message %}
+              <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                {{ error_message }}
+              </div>
+              {% endif %}
+
+              <form method="post" class="prediction-form">
+                {% csrf_token %}
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="{{ form.age.id_for_label }}" class="form-label">
+                      <i class="fas fa-calendar-alt me-1"></i>
+                      Age
+                    </label>
+                    {{ form.age }}
+                  </div>
+                  <div class="col-md-6">
+                    <label
+                      for="{{ form.gender.id_for_label }}"
+                      class="form-label"
+                    >
+                      <i class="fas fa-user me-1"></i>
+                      Gender
+                    </label>
+                    {{ form.gender }}
+                  </div>
+                  <div class="col-md-6">
+                    <label
+                      for="{{ form.income.id_for_label }}"
+                      class="form-label"
+                    >
+                      <i class="fas fa-dollar-sign me-1"></i>
+                      Annual Income (thousands)
+                    </label>
+                    {{ form.income }}
+                  </div>
+                  <div class="col-md-6">
+                    <label
+                      for="{{ form.spending_score.id_for_label }}"
+                      class="form-label"
+                    >
+                      <i class="fas fa-shopping-cart me-1"></i>
+                      Spending Score (1-100)
+                    </label>
+                    {{ form.spending_score }}
+                  </div>
+                  <div class="col-12 text-center mt-4">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-lg predict-btn"
+                    >
+                      <i class="fas fa-brain me-2"></i>
+                      Predict Persona
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              {% if result %}
+              <div class="mt-5 result-section">
+                <div class="alert alert-success">
+                  <h4 class="alert-heading">
+                    <i class="fas fa-check-circle me-2"></i>
+                    AI Prediction Results
+                  </h4>
+                  <hr />
+                  <div class="row text-center">
+                    <div class="col-md-6">
+                      <div class="result-item">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h5>Customer Cluster</h5>
+                        <h3 class="text-primary">{{ result.cluster }}</h3>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="result-item">
+                        <i
+                          class="fas fa-chart-line fa-3x text-success mb-3"
+                        ></i>
+                        <h5>Prediction Score</h5>
+                        <h3 class="text-success">
+                          {{ result.regression_prediction }}%
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+                  {% if user.is_authenticated %}
+                  <div class="text-center mt-3">
+                    <small class="text-muted">
+                      <i class="fas fa-check me-1"></i>
+                      Result saved to your profile
+                    </small>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-outline-primary me-2">
+              <i class="fas fa-user-plus me-1"></i>
+              Register
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary">
+              <i class="fas fa-sign-in-alt me-1"></i>
+              Login
+            </a>
+            {% else %}
+            <a
+              href="{% url 'dashboard' %}"
+              class="btn btn-outline-primary me-2"
+            >
+              <i class="fas fa-tachometer-alt me-1"></i>
+              Dashboard
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-secondary">
+              <i class="fas fa-sign-out-alt me-1"></i>
+              Logout
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+  }
+
+  .gradient-text {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .predict-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+  }
+
+  .predict-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .result-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+  }
+
+  .result-item {
+    padding: 1rem;
+  }
+
+  .form-control,
+  .form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+</style>
+{% endblock %}
